@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect x="8" y="28" width="240" height="200" rx="40" fill="#fff" stroke="#e3e7ec" stroke-width="4"/><rect x="36" y="61" width="52" height="30" rx="15" fill="#00975F"/><rect x="104" y="69" width="80" height="14" rx="7" fill="#9aa5b1"/><rect x="196" y="69" width="24" height="14" rx="7" fill="#c5ccd4"/><rect x="36" y="113" width="52" height="30" rx="15" fill="#F0AB00"/><rect x="104" y="121" width="60" height="14" rx="7" fill="#9aa5b1"/><rect x="196" y="121" width="24" height="14" rx="7" fill="#c5ccd4"/><rect x="36" y="165" width="52" height="30" rx="15" fill="#0065AE"/><rect x="104" y="173" width="72" height="14" rx="7" fill="#9aa5b1"/><rect x="196" y="173" width="24" height="14" rx="7" fill="#c5ccd4"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="512" height="512">
+  <rect x="0.5" y="0.5" width="159" height="159" rx="36" fill="#FFFFFF" stroke="#D5DADF"/>
+  <g font-family="Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle">
+    <rect x="24" y="30" width="112" height="30" rx="15" fill="#00975F"/><text x="80" y="51.5" fill="#FFFFFF">S6</text>
+    <rect x="24" y="66" width="112" height="30" rx="15" fill="#F0AB00"/><text x="80" y="87.5" fill="#000000">S8</text>
+    <rect x="24" y="102" width="112" height="30" rx="15" fill="#0065AE"/><text x="80" y="123.5" fill="#FFFFFF">U6</text>
+  </g>
+</svg>
