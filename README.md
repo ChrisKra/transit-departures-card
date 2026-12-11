@@ -1,3 +1,5 @@
+<img src="https://github.com/ChrisKra/transit-departures-card/raw/main/icon.png" alt="Transit Departures Card icon" width="96" align="right">
+
 # Transit Departures Card
 
 A Home Assistant dashboard card that shows the next public transport departures (S-Bahn, U-Bahn, tram, bus, …)
