@@ -1,8 +1,8 @@
 # Transit Departures Card
 
-A Home Assistant dashboard card that shows the next departures of a departures sensor
-(for example from the [Deutsche Bahn](https://github.com/FaserF/ha-deutschebahn) integration)
-(S-Bahn, U-Bahn, tram, bus, …) with coloured line badges and an optional **"leave in X min"** walking hint.
+A Home Assistant dashboard card that shows the next public transport departures (S-Bahn, U-Bahn, tram, bus, …)
+of a departures sensor – for example from the [Deutsche Bahn](https://github.com/FaserF/ha-deutschebahn) integration –
+with coloured line badges and an optional **"leave in X min"** walking hint.
 
 ![example](https://github.com/ChrisKra/transit-departures-card/raw/main/example.png)
 

@@ -51,7 +51,7 @@ function detectProduct(train, label) {
   return undefined;
 }
 
-/** Line label + colour for one departure. Label logic is unchanged from the button-card template. */
+/** Line label + colour for one departure. */
 function resolveLine(d, overrides) {
   const raw = (d.train || "").trim();
   const label = raw.split(/\s+/).pop() || (d.trainNumber ?? "");
@@ -115,7 +115,7 @@ const STYLES = `
 const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-/** Normalise the raw departures list exactly like the original button-card template. */
+/** Normalise the raw departures list: drop past departures, de-duplicate, limit. */
 function prepareDepartures(raw, limit) {
   const now = Date.now();
   return (raw || [])
