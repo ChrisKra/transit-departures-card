@@ -1,4 +1,4 @@
-# <img src="https://raw.githubusercontent.com/ChrisKra/transit-departures-card/main/brand/icon.png" alt="" width="56" align="absmiddle"> Transit Departures Card
+# <img src="https://raw.githubusercontent.com/ChrisKra/transit-departures-card/main/brand/icon.png?v=2" alt="" width="56" align="absmiddle"> Transit Departures Card
 
 [![Validate](https://github.com/ChrisKra/transit-departures-card/actions/workflows/validate.yml/badge.svg)](https://github.com/ChrisKra/transit-departures-card/actions/workflows/validate.yml)
 
