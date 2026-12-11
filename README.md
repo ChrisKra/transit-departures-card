@@ -6,13 +6,15 @@ with coloured line badges and an optional **"leave in X min"** walking hint.
 
 ![example](https://github.com/ChrisKra/transit-departures-card/raw/main/example.png)
 
-## Installation (HACS)
+## Installation (Marketplace)
 
-1. HACS → ⋮ → **Custom repositories** → add `https://github.com/ChrisKra/transit-departures-card`, type **Dashboard**.
-2. Search for **Transit Departures Card** and download it.
+Requires Home Assistant 2026.11 or newer.
+
+1. **Settings → Marketplace → Add from link**, enter `https://github.com/ChrisKra/transit-departures-card`.
+2. Open **Transit Departures Card** and download it.
 3. Reload your browser.
 
-HACS adds the resource `/hacsfiles/transit-departures-card/transit-departures-card.js` automatically.
+The Marketplace adds the dashboard resource `/local/community/transit-departures-card/transit-departures-card.js` automatically.
 
 ## Configuration
 

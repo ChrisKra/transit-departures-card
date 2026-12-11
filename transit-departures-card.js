@@ -5,7 +5,7 @@
  * and an optional "leave in X min" hint based on your walking time.
  */
 
-const CARD_VERSION = "1.0.1";
+const CARD_VERSION = "1.0.2";
 
 /**
  * Badge colours. Lookup order for a departure:
@@ -104,13 +104,14 @@ const STYLES = `
   #content { grid-area: content; justify-self: stretch; }
 
   .wrap { width: 100%; }
-  .list { display: flex; flex-direction: column; gap: 6px; }
-  .row { display: grid; grid-template-columns: 32px minmax(0, 1fr) max-content; align-items: center; column-gap: 12px; }
+  /* One shared grid for all rows: the minutes column is exactly as wide as the widest time. */
+  .list { display: grid; grid-template-columns: 32px minmax(0, 1fr) max-content; align-items: center; column-gap: 12px; row-gap: 6px; }
+  .row { display: contents; }
   .badge { height: 22px; min-width: 30px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; color: #fff; }
   .dest { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: 0.95; justify-self: start; text-align: left; max-width: 100%; }
-  .mins { text-align: right; font-size: 14px; font-weight: 500; white-space: nowrap; min-width: 52px; }
+  .mins { text-align: right; font-size: 14px; font-weight: 500; white-space: nowrap; }
   .empty { opacity: 0.7; font-size: 14px; padding: 6px 2px 2px; }
-  .row.cancelled { opacity: 0.45; text-decoration: line-through; }
+  .row.cancelled > * { opacity: 0.45; text-decoration: line-through; }
 `;
 
 const esc = (s) =>
