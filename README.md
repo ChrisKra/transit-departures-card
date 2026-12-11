@@ -9,7 +9,7 @@ A compact Home Assistant dashboard card for the next public transport departures
 - **Coloured line badges** – Munich S-Bahn and U-Bahn built in, fallback colours per product, overridable per line
 - **"Leave in X min" hint** for the next train you can still catch on foot
 - **Cancelled departures** are dimmed and struck through
-- Refreshes every minute; works with any sensor that has a `next_departures` attribute, e.g. from the [Deutsche Bahn](https://github.com/FaserF/ha-deutschebahn) integration
+- Refreshes every minute; works with any sensor that has a `next_departures` attribute, e.g. from the [DB Infoscreen](https://github.com/FaserF/ha-db_infoscreen) integration
 - Visual editor support, no other custom cards required
 
 ## Installation
