@@ -4,9 +4,6 @@ A Home Assistant dashboard card that shows the next departures of a departures s
 (for example from the [Deutsche Bahn](https://github.com/FaserF/ha-deutschebahn) integration)
 (S-Bahn, U-Bahn, tram, bus, …) with coloured line badges and an optional **"leave in X min"** walking hint.
 
-It is a drop-in replacement for the former `custom:button-card` template `sbahn_departures` –
-same look, same logic, no `button-card` dependency.
-
 ![example](https://github.com/ChrisKra/transit-departures-card/raw/main/example.png)
 
 ## Installation (HACS)
@@ -28,42 +25,14 @@ HACS adds the resource `/hacsfiles/transit-departures-card/transit-departures-ca
 | `url`            | string | –                               | URL opened when the card is tapped. |
 | `line_colors`    | map    | –                               | Override badge colours per line (`s6`, `u3`, `54`) or per product (`sbahn`, `ubahn`, `tram`, `bus`, `regional`). Value is `"#hex"` or `{bg: "#hex", fg: "#hex"}`. |
 
-The card refreshes every minute on its own (no `sensor.time` needed).
-
 ### Example
 
 ```yaml
 type: custom:transit-departures-card
 entity: sensor.mwkr_departures_via_munchen_pasing
-title: Westkreuz (➤ Stadt)
+title: Laim (➤ Stadt)
 walk_minutes: 10
 ```
-
-### Migrating from the button-card template
-
-Replace
-
-```yaml
-type: custom:button-card
-template: sbahn_departures
-entity: sensor.xyz
-variables:
-  title: Laim
-  walk_minutes: 0
-  num_departures: 8
-```
-
-with
-
-```yaml
-type: custom:transit-departures-card
-entity: sensor.xyz
-title: Laim
-walk_minutes: 0
-num_departures: 8
-```
-
-The `button_card_templates.sbahn_departures` block can then be removed.
 
 ## Line colours
 
