@@ -5,7 +5,7 @@
  * and an optional "leave in X min" hint based on your walking time.
  */
 
-const CARD_VERSION = "1.0.2";
+const CARD_VERSION = "1.0.4";
 
 /**
  * Badge colours. Lookup order for a departure:
