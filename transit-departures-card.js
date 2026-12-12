@@ -5,7 +5,7 @@
  * and an optional "leave in X min" hint based on your walking time.
  */
 
-const CARD_VERSION = "1.0.4";
+const CARD_VERSION = "1.1.0";
 
 /**
  * Badge colours. Lookup order for a departure:
@@ -117,11 +117,14 @@ const STYLES = `
 const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-/** Normalise the raw departures list: drop past departures, de-duplicate, limit. */
-function prepareDepartures(raw, limit) {
+/**
+ * Normalise the raw departures list: drop past departures, de-duplicate, limit.
+ * `offset` minutes are added to every departure time (negative = earlier).
+ */
+function prepareDepartures(raw, limit, offset) {
   const now = Date.now();
   return (raw || [])
-    .map((d) => ({ ...d, _mins: ((((d.departure_timestamp * 1000 - now) / 60000) - 1 + 1440) % 1440) }))
+    .map((d) => ({ ...d, _mins: ((((d.departure_timestamp * 1000 - now) / 60000) + offset + 1440) % 1440) }))
     .filter((d) => !(d._mins > 1000 && d._mins < 1440))
     .filter((d, i, a) => i === a.findIndex((x) => x.destination === d.destination && Math.round(x._mins) === Math.round(d._mins)))
     .slice(0, limit);
@@ -216,17 +219,25 @@ class TransitDeparturesCard extends HTMLElement {
     root.getElementById("content").innerHTML = this._renderContent(attrs.next_departures);
   }
 
+  /** Minutes added to every departure time; negative values subtract (default 0). */
+  _timeOffset() {
+    const raw = this._config.time_offset;
+    const v = Number(raw);
+    return raw == null || raw === "" || !Number.isFinite(v) ? 0 : v;
+  }
+
   _renderGoIn(raw) {
     const WALK_MIN = Number(this._config.walk_minutes);
     if (!WALK_MIN || WALK_MIN <= 0) return "";
     if (!raw || raw.length === 0) return "";
 
-    const deps = prepareDepartures(raw, 4);
+    const offset = this._timeOffset();
+    const deps = prepareDepartures(raw, 4, offset);
     const now = Date.now();
 
     const candidate = deps
       .filter((d) => !(d.isCancelled ?? 0))
-      .map((d) => ({ d, minsToDep: Math.round((d.departure_timestamp * 1000 - now) / 60000) - 1 }))
+      .map((d) => ({ d, minsToDep: Math.round((d.departure_timestamp * 1000 - now) / 60000) + offset }))
       .filter((x) => x.minsToDep >= WALK_MIN)
       .sort((a, b) => a.minsToDep - b.minsToDep)[0];
 
@@ -242,7 +253,7 @@ class TransitDeparturesCard extends HTMLElement {
       return `<div class="wrap"><div class="empty">No departures</div></div>`;
     }
 
-    const deps = prepareDepartures(raw, Number(this._config.num_departures) || 4);
+    const deps = prepareDepartures(raw, Number(this._config.num_departures) || 4, this._timeOffset());
 
     const rows = deps
       .map((d) => {
@@ -273,6 +284,7 @@ const EDITOR_SCHEMA = [
     schema: [
       { name: "walk_minutes", selector: { number: { min: 0, max: 60, mode: "box", unit_of_measurement: "min" } } },
       { name: "num_departures", selector: { number: { min: 1, max: 20, mode: "box" } } },
+      { name: "time_offset", selector: { number: { min: -10, max: 10, mode: "box", unit_of_measurement: "min" } } },
     ],
   },
   { name: "url", selector: { text: { type: "url" } } },
@@ -283,6 +295,7 @@ const EDITOR_LABELS = {
   title: "Title (defaults to station name)",
   walk_minutes: "Walking time to station",
   num_departures: "Number of departures",
+  time_offset: "Time offset",
   url: "Open URL on tap",
 };
 

@@ -70,6 +70,7 @@ The card follows your theme, including dark mode:
 | `title` | string | `station` attribute, else `Departures` | Card title |
 | `walk_minutes` | number | – | Walking time to the station. When > 0, the header shows when you have to leave to catch the next reachable, non-cancelled departure |
 | `num_departures` | number | `4` | Number of departures listed |
+| `time_offset` | number | `0` | Minutes added to every departure time, in the list and the walking hint. Use `-1` to show trains a minute earlier, `1` to add a minute |
 | `url` | string | – | URL opened when the card is tapped |
 | `line_colors` | map | – | Badge colour overrides, see below |
 
