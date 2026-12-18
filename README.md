@@ -1,10 +1,10 @@
-# <img src="https://raw.githubusercontent.com/ChrisKra/transit-departures-card/main/brand/icon.png?v=2" alt="" width="56" align="absmiddle"> Transit Departures Card
+# <img src="https://raw.githubusercontent.com/ChrisKra/ha-transit-departures-card/main/brand/icon.png?v=2" alt="" width="56" align="absmiddle"> Transit Departures Card
 
-[![Validate](https://github.com/ChrisKra/transit-departures-card/actions/workflows/validate.yml/badge.svg)](https://github.com/ChrisKra/transit-departures-card/actions/workflows/validate.yml)
+[![Validate](https://github.com/ChrisKra/ha-transit-departures-card/actions/workflows/validate.yml/badge.svg)](https://github.com/ChrisKra/ha-transit-departures-card/actions/workflows/validate.yml)
 
 A compact Home Assistant dashboard card for the next public transport departures – S-Bahn, U-Bahn, tram, bus and more.
 
-![Transit Departures Card – S-Bahn with walking hint, and U-Bahn, tram and bus with a cancelled departure](https://raw.githubusercontent.com/ChrisKra/transit-departures-card/main/images/overview-light.png)
+![Transit Departures Card – S-Bahn with walking hint, and U-Bahn, tram and bus with a cancelled departure](https://raw.githubusercontent.com/ChrisKra/ha-transit-departures-card/main/images/overview-light.png)
 
 - **Coloured line badges** – Munich S-Bahn and U-Bahn built in, fallback colours per product, overridable per line
 - **"Leave in X min" hint** for the next train you can still catch on foot
@@ -17,13 +17,13 @@ A compact Home Assistant dashboard card for the next public transport departures
 <!-- ha-marketplace:exclude-start -->
 ### Marketplace (recommended)
 
-[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=ChrisKra&repository=transit-departures-card&category=plugin)
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=ChrisKra&repository=ha-transit-departures-card&category=plugin)
 
 Or add it by hand:
 
 1. Go to **Settings** → **Marketplace**
 2. Select **Add from link** in the upper-right corner
-3. Enter `https://github.com/ChrisKra/transit-departures-card` and select **Add** (type: **Dashboard**)
+3. Enter `https://github.com/ChrisKra/ha-transit-departures-card` and select **Add** (type: **Dashboard**)
 4. Download **Transit Departures Card** and reload your browser
 
 On Home Assistant versions before 2026.11, add the same link as a custom repository of type **Dashboard** in HACS.
@@ -60,7 +60,7 @@ line_colors:
 
 The card follows your theme, including dark mode:
 
-![Transit Departures Card in dark mode](https://raw.githubusercontent.com/ChrisKra/transit-departures-card/main/images/overview-dark.png)
+![Transit Departures Card in dark mode](https://raw.githubusercontent.com/ChrisKra/ha-transit-departures-card/main/images/overview-dark.png)
 
 ## Options
 
